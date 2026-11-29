@@ -6,6 +6,9 @@ Summarize speech-activity intervals from a precomputed frame-level envelope. Thi
 
 A brief pause inside an utterance can split a segment. Accept a caller-selected gap and preserve the original time axis. [librosa, splitting a signal into active intervals](https://librosa.org/doc/0.11.0/generated/librosa.effects.split.html)
 
+<!-- blyx-repository-traffic -->
+[![GitHub views, clones, stars and forks for blyx-linnet](https://raw.githubusercontent.com/Rahulchaube1/blyxxxx/refs/heads/codex/github-traffic/cards/blyx-linnet.svg)](https://github.com/Rahulchaube1/blyxxxx/blob/codex/github-traffic/README.md#blyx-linnet)
+
 ## Editor extension
 
 Install **RahulChaube.blyx-linnet** to run the worked example and use the framework’s function completions in a Blyx file. Open an empty `.blyx` file, enter `blyx-linnet-demo`, then choose **Blyx: Run File**. [Editor downloads](https://www.blyx-lang.space/packages/linnet#editor) · [Download the extension](https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-linnet-0.1.0.vsix) · [Starter with framework source](https://github.com/Rahulchaube1/blyxxxx/releases/download/framework-editors-v0.1.0/blyx-linnet-starter-0.1.0.zip)
