@@ -1,0 +1,14 @@
+use std::cli;
+use std::text;
+use verification;
+
+fn main() {
+    let failed = linnet_verify_install();
+    if failed != 0 {
+        stderr_line("linnet: installation check failed");
+        stderr_line(int_text(failed));
+        stderr_line(linnet_check_name(failed));
+        process_exit(1);
+    }
+    println!("linnet: installation checks passed");
+}
