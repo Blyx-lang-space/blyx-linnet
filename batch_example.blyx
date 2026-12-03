@@ -1,0 +1,7 @@
+use batch;
+
+fn main() {
+    println!(linnet_batch_header());
+    println!(linnet_batch_record("0,3,0,3,0,0,3\t1.0\t1.0\t10.0"));
+    println!(linnet_batch_record("0,0\t1.0\t2.0\t10.0"));
+}

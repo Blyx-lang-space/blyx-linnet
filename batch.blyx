@@ -1,0 +1,47 @@
+use std::cli;
+use std::text;
+use std::buffer;
+use linnet;
+
+fn batch_numbers(raw: str) -> vector {
+    if raw == "[]" { return []; }
+    let parts = text_split(raw, ",");
+    let mut result = buffer_fill(args_len(parts), 0.0);
+    let mut i = 0;
+    while i < args_len(parts) {
+        let part = args_at(parts, i);
+        if !text_is_number(part) { return []; }
+        result = buffer_set(result, i, text_number(part));
+        i += 1;
+    }
+    result
+}
+
+pub fn linnet_batch_header() -> str { "levels\tthreshold\tgap\tframe_ms" }
+
+// A leading zero marks success. Nonzero status identifies a recoverable input problem.
+pub fn linnet_batch_record(row: str) -> vector {
+    let fields = text_split(row, "\t");
+    if args_len(fields) != 4 { return [-1]; }
+    let raw_levels = text_trim(args_at(fields, 0));
+    let levels = batch_numbers(raw_levels);
+    if len(levels) == 0 && raw_levels != "[]" { return [1]; }
+    let raw_threshold = text_trim(args_at(fields, 1));
+    if !text_is_number(raw_threshold) { return [2]; }
+    let threshold = text_number(raw_threshold);
+    let raw_gap = text_trim(args_at(fields, 2));
+    if !text_is_number(raw_gap) { return [3]; }
+    let gap = text_number(raw_gap);
+    let raw_frame_ms = text_trim(args_at(fields, 3));
+    if !text_is_number(raw_frame_ms) { return [4]; }
+    let frame_ms = text_number(raw_frame_ms);
+    let result = linnet_segment(levels, threshold, gap, frame_ms);
+    if len(result) == 0 { return [-2]; }
+    let mut receipt = buffer_fill(len(result) + 1, 0.0);
+    let mut i = 0;
+    while i < len(result) {
+        receipt = buffer_set(receipt, i + 1, at(result, i));
+        i += 1;
+    }
+    receipt
+}
